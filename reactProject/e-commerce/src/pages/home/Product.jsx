@@ -21,7 +21,9 @@ export function Product({product, getCartItems, addToCart}) {
     return (
         <div className="product-container">
             <div className="product-image-container">
-                <img className="product-image"
+                <img
+                    className="product-image"
+                    data-testId="product-image-testId"
                     src={product.image} />
             </div>
 
@@ -31,6 +33,7 @@ export function Product({product, getCartItems, addToCart}) {
 
             <div className="product-rating-container">
                 <img className="product-rating-stars"
+                    data-testId="product-rating-stars-testId"
                     src={`images/ratings/rating-${product.rating.stars * 10}.png`} />
                 <div className="product-rating-count link-primary">
                     {product.rating.count}
