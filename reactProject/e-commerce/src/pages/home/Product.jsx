@@ -19,7 +19,10 @@ export function Product({product, getCartItems, addToCart}) {
         return ()=> clearTimeout(addedTimeOut);
     },[showAdded])
     return (
-        <div className="product-container">
+        <div
+            className="product-container"
+            data-testid="product-container"
+        >
             <div className="product-image-container">
                 <img
                     className="product-image"
@@ -71,6 +74,7 @@ export function Product({product, getCartItems, addToCart}) {
 
             <button
                 className="add-to-cart-button button-primary"
+                data-testId= "add-to-cart-button"
                 onClick={()=> {
                         addToCart(product.id, quantity);
                         setShowAdded(true);
