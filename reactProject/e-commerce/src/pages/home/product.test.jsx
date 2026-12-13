@@ -11,6 +11,7 @@ describe('product Component', ()=> {
 
     let getCartItems;
     let addToCart;
+    let user;
 
     beforeEach(()=> {
         product = {
@@ -32,6 +33,8 @@ describe('product Component', ()=> {
             getCartItems={getCartItems}
             addToCart={addToCart}/>
         );
+
+        user= userEvent.setup();
     })
 
 
@@ -61,7 +64,6 @@ describe('product Component', ()=> {
     it('product Add to cart functionality', async()=> {
 
         const addToCartButton= screen.getByTestId('add-to-cart-button');
-        const user= userEvent.setup();
         await user.click(addToCartButton);
 
         expect(addToCart).toHaveBeenCalledWith(
@@ -69,4 +71,23 @@ describe('product Component', ()=> {
             1
         );
     });
+
+    it('product quantity check', async()=> {
+        expect(screen
+            .getByTestId('quantitySelector')
+        ).toHaveValue('1');
+
+        const quantitySelector= screen.getByTestId('quantitySelector')
+        await user.selectOptions(quantitySelector, '3');
+
+        expect(quantitySelector).toHaveValue('3');
+
+        const addToCartButton= screen.getByTestId('add-to-cart-button');
+
+        await user.click(addToCartButton);
+        expect(addToCart).toHaveBeenCalledWith(
+            'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
+            3
+        )
+    })
 })

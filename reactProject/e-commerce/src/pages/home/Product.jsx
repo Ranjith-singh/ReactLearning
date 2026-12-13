@@ -48,7 +48,11 @@ export function Product({product, getCartItems, addToCart}) {
             </div>
 
             <div className="product-quantity-container">
-                <select value={quantity} onChange={quantityChange}>
+                <select
+                    value={quantity}
+                    onChange={quantityChange}
+                    data-testid='quantitySelector'
+                >
                     <option value="1">1</option>
                     <option value="2">2</option>
                     <option value="3">3</option>
