@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: lts/*
           cache: npm
-          cache-dependency-path: ecommerceFrontend/package-lock.json
+          cache-dependency-path: reactProject/chatbot-project/package-lock.json
       - run: npm ci
       - run: npm run build
       - uses: actions/configure-pages@v6
